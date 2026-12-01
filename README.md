@@ -1,10 +1,21 @@
 # دليل كوبرا للفريق
 
-موقع ثابت (HTML فقط) بيشرح مشروع كوبرا لكل دور: التاجر، السائق، المنسق، المحاسب، والأدمن، مع صور من التطبيق.
+موقع ثابت بيشرح مشروع كوبرا لكل دور: التاجر، السائق، المنسق، المحاسب، والأدمن، مع صور من التطبيق وأنيميشن.
 
-- الصفحة: `index.html`
-- الصور: `img/`
+- `index.html`: هيكل الصفحة
+- `assets/style.css`: التصميم والأنيميشن (فاتح وداكن)
+- `assets/app.js`: بيبني الأقسام من البيانات، والسلايدر، وتكبير الصور
+- `assets/data.js`: كل النصوص (عدّل هون لتغيير الشرح)
+- `img/`: الصور
+
+## تشغيل محلي
+
+افتح `index.html` بالمتصفح، أو:
+
+```
+npx serve .
+```
 
 ## النشر على Vercel
 
-Import the repo on vercel.com → Framework Preset: Other → no build command → Deploy.
+Import the repo → Framework Preset: Other → no build command → Deploy.

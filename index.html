@@ -4,430 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دليل كوبرا للفريق</title>
-<meta name="description" content="دليل فريق كوبرا: كل الأدوار والصفحات والقواعد، مع تجربة عملية.">
+<meta name="description" content="دليل فريق كوبرا: كل الأدوار والصفحات والقواعد، مع تجربة عملية على السيرفر الحقيقي.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2557">
+<link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE work, team onboarding handbook
-   IDEA a parcel's route card: stations the parcel passes, each station is a role
-   PICTURE the parcel journey drawn as a route with stations and the money route under it
-   COLOUR white ground, Coobra navy #0F2557/#14306B, teal for money, red for failure
-   TYPE IBM Plex Sans Arabic 700 + 400
-   LAYOUT navy band with title + route full width; role sections text beside phone shot; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#101827,#e8edf7);--mut:light-dark(#4b5563,#a7b1c4);--navy:#0F2557;--tint:light-dark(#14306B,#7f9fe6);--line:light-dark(#e3e7ef,#223050);--soft:light-dark(#f3f6fb,#121b2e);--teal:light-dark(#0b7a75,#4fd1c5);--red:light-dark(#b42318,#f97066)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1180px;margin-inline:auto}
-.hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 .4em;letter-spacing:0}
-.hero p{max-width:62ch;color:#d6def0;margin:0 0 1.4em;font-size:17px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.links a{color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:500}
-.links a:hover{background:#ffffff1a}
-.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
-.st{position:relative;padding:0 6px 0 6px;text-align:center}
-.st .dot{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;margin:0 auto 10px;font-weight:700;position:relative;z-index:1}
-.st::before{content:"";position:absolute;top:22px;inset-inline-start:50%;width:100%;height:3px;background:#5d7fd1}
-.st:last-child::before{display:none}
-.st b{display:block;font-size:15px}.st small{display:block;color:#c3cde4;font-size:13px;line-height:1.5}
-.money{margin-top:26px;background:#ffffff12;border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
-.money span{background:#0b7a75;border-radius:6px;padding:3px 10px;font-weight:500}
-.money i{font-style:normal;color:#9fb3df}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-nav a{color:var(--tint);text-decoration:none;font-weight:500;margin-inline-end:18px;font-size:15px}
-h2{font-size:clamp(26px,3.4vw,34px);line-height:1.25;margin:0 0 .3em;color:var(--tint)}
-h3{font-size:18px;margin:1.2em 0 .3em}
-.lead{color:var(--mut);margin:0 0 1em;max-width:70ch}
-.role{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
-.role.wide{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
-.shots{display:grid;gap:12px;position:sticky;top:64px}
-.shots img{border-radius:14px;border:1px solid var(--line);display:block;width:100%}
-.shots figcaption{font-size:13px;color:var(--mut);margin-top:-6px}
-ul{padding-inline-start:1.2em;margin:.3em 0}li{margin:.25em 0}
-.why{background:var(--soft);border-inline-start:4px solid var(--tint);border-radius:8px;padding:12px 16px;margin:14px 0}
-.why h3{margin-top:0;color:var(--tint)}
-.try{border:1.5px dashed var(--teal);border-radius:10px;padding:12px 16px;margin:14px 0}
-.try h3{margin-top:0;color:var(--teal)}
-.try ol{margin:.2em 0;padding-inline-start:1.3em}
-.new{background:var(--red);color:#fff;font-size:12px;border-radius:4px;padding:1px 7px;margin-inline-start:6px;font-weight:500;white-space:nowrap}
-code{font-size:14px;background:var(--soft);padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
-.alt{background:var(--soft)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mut);font-weight:500}
-td.n{white-space:nowrap;color:var(--tint);font-weight:700}
-.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
-.ag{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
-.ag .t{font-weight:700;color:var(--tint);font-size:20px}
-.ag p{margin:.3em 0 0;font-size:15px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:20px}
-.warn{border-inline-start:4px solid var(--red);background:var(--soft);border-radius:8px;padding:10px 14px;font-size:15px}
-.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.tc{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.tc img{display:block;width:100%;max-width:280px;margin-inline:auto;border-radius:10px;border:1px solid var(--line)}
-.tc.wide{grid-column:1/-1}
-.tc.wide img{max-width:1000px}
-.tc figcaption{font-size:15px;line-height:1.65}
-.tc b{display:block;color:var(--tint);font-size:16px;margin-bottom:2px}
-.tc i{font-style:normal;font-weight:700}
-footer{color:var(--mut);font-size:14px}
-a{color:var(--tint)}
-@media(max-width:820px){.role,.role.wide{grid-template-columns:minmax(0,1fr)}.shots{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.role.wide .shots{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.route{grid-template-columns:minmax(0,1fr);gap:4px}.st{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;text-align:start;padding:0 0 12px}.st .dot{margin:0}.st::before{top:46px;inset-inline-start:22px;width:3px;height:calc(100% - 46px)}table{font-size:14px}th,td{padding:7px 5px}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <img class="logo" src="assets/wordmark-on-dark.svg" alt="Coobra" width="190" height="48">
+    <h1 class="hero-title reveal">كوبرا من أولها لآخرها</h1>
+    <p class="hero-sub reveal" id="heroSub"></p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-light" href="#roles">ابدأ الجولة</a>
+      <a class="btn btn-ghost" href="https://coobra-express.com" target="_blank" rel="noopener">لوحة الويب</a>
+      <a class="btn btn-ghost" href="#demo">جدول العرض الحي</a>
+    </div>
 
-<header class="band hero"><div class="in">
-<h1>كوبرا من أولها لآخرها: دليل الفريق</h1>
-<p>منصة توصيل للسوق الفلسطيني. التاجر بيعمل الطلب، السائق بيستلم وبيوصّل وبيرجّع، المستودع (الموزّع) بيرتّب وبيعيّن، والمحاسب بيسكّر الفلوس. هاي الصفحة فيها الفكرة، القواعد، وخطوة عملية لكل دور على السيرفر الحقيقي، ومحدّثة لحد 1 كانون الأول.</p>
-<div class="links">
-<a href="https://coobra-express.com">لوحة الويب</a>
-<a href="https://claude.ai/artifact/2FuhiT8r8ufJXmuaDv2aKP">متتبّع التجربة العملية</a>
-<a href="#demo">جدول العرض الحي</a>
+    <div class="journey reveal" aria-label="طريق الطرد">
+      <svg class="journey-svg" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path id="road" d="M1140 70 C 1000 10, 900 130, 760 70 S 520 10, 400 70 S 160 130, 60 70" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M1140 70 C 1000 10, 900 130, 760 70 S 520 10, 400 70 S 160 130, 60 70" fill="none" stroke="#7f9fe6" stroke-width="3" stroke-dasharray="10 12" class="road-dash"/>
+        <g class="parcel">
+          <rect x="-15" y="-13" width="30" height="26" rx="5" fill="#F5B940"/>
+          <path d="M-15 -4 H15 M0 -13 V13" stroke="#8a5a00" stroke-width="2"/>
+          <animateMotion dur="9s" repeatCount="indefinite" rotate="0"><mpath href="#road"/></animateMotion>
+        </g>
+      </svg>
+      <ol class="stations" id="stations"></ol>
+    </div>
+
+    <div class="money reveal">
+      <span class="money-label">طريق الفلوس</span>
+      <ol class="money-steps" id="money"></ol>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#roles" aria-label="انزل"><span></span></a>
+</header>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-logo" href="#top"><img src="assets/wordmark.svg" alt="Coobra" width="96" height="24"></a>
+    <div class="nav-links" id="navLinks"></div>
+  </div>
+</nav>
+
+<main id="main"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <img src="assets/wordmark-on-dark.svg" alt="Coobra" width="130" height="33">
+    <p>دليل الفريق، محدّث لحد 1 كانون الأول 2026.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="سكّر">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابق">›</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="التالي">‹</button>
 </div>
-<div class="route">
-<div class="st"><div class="dot">1</div><b>التاجر</b><small>بيعمل طلب، بيلزق ستيكر</small></div>
-<div class="st"><div class="dot">2</div><b>سائق الاستلام</b><small>أقرب سائق، بيمسح القطع</small></div>
-<div class="st"><div class="dot">3</div><b>المستودع</b><small>مسح الوصول، قياس، تعيين</small></div>
-<div class="st"><div class="dot">4</div><b>سائق التوصيل</b><small>3 محاولات، الطرد بيضل معه</small></div>
-<div class="st"><div class="dot">5</div><b>المستلم</b><small>بيدفع، أو بيرفض فبيرجع مرتجع</small></div>
-<div class="st"><div class="dot">6</div><b>المحاسب</b><small>تسوية السائق، دفعة للتاجر</small></div>
-</div>
-<div class="money"><b>طريق الفلوس:</b> <span>المستلم يدفع للسائق</span><i>←</i><span>محفظة السائق</span><i>←</i><span>تسوية مع المحاسب بكود 6 أرقام</span><i>←</i><span>التاجر يطلب دفعته</span><i>←</i><span>يستلمها بكود 6 أرقام</span></div>
-</div></header>
 
-<nav><a href="#merchant">التاجر</a><a href="#merchant-tour">جولة التاجر</a><a href="#driver">السائق</a><a href="#driver-tour">جولة السائق</a><a href="#warehouse">المستودع والموزّع</a><a href="#dispatcher-tour">جولة المنسق</a><a href="#accountant">المحاسب</a><a href="#admin">الأدمن</a><a href="#finance-tour">جولة المحاسب والأدمن</a><a href="#pages">كل الصفحات</a><a href="#statuses">الحالات</a><a href="#demo">العرض الحي</a></nav>
-
-<section class="band" id="merchant"><div class="in role">
-<div>
-<h2>التاجر: تطبيق الموبايل</h2>
-<p class="lead">التاجر بيسجّل، الأدمن بيراجع حسابه ويفعّله، وبعدها كل شغله من التطبيق: طلبات، متابعة، وفلوس.</p>
-<h3>شو بيعمل</h3>
-<ul>
-<li><b>عناوين الاستلام:</b> بيحط محله عالخريطة (موقعه الحالي أو دبوس). بكل طلب بيختار عنوان محفوظ أو "موقعي الحالي".</li>
-<li><b>طلب جديد بأربع أنواع:</b> تسليم، استبدال (بيوصل الجديد وبيرجع القديم)، إحضار (السائق بيجيب فلوس أو بضاعة من الزبون)، تسليم جزئي (الزبون بياخذ قطع وبيرجّع الباقي).</li>
-<li><b>المستلم:</b> بيكتب أول الرقم فبتطلع اقتراحات من أي طلب قديم. المدينة والمنطقة من قائمة بحث فورية.</li>
-<li><b>الستيكرات:</b> كل قطعة إلها باركود. ستيكرات الشركة بتنمسح بالكاميرا، وإذا ما في ستيكر النظام بيعطي رقم 10 خانات وبيطبع ستيكر صغير.</li>
-<li><b>استلام أو تسليم:</b> سائق بيجي للمحل، أو التاجر بيوصّل الطرد للمستودع بنفسه.</li>
-<li><b>الرئيسية:</b> 5 كروت (قيمة جميع الطرود في الشركة، طرود اليوم، طرود البدل، المال الجاهز للاستلام، تحصيلات تم طلبها) وتحتها مربعات المجموعات.</li>
-<li><b>لما يفشل التوصيل:</b> بيوصله إشعار بكل محاولة، وبيكتب "حل" للسائق (مثلاً: اتصل بعد الساعة 5).</li>
-<li><b>تبويب التحصيل:</b> بيطلب فلوس طرد أو كل الجاهز، سائق بيوصلها أو بياخذها من المكتب، وكشف حساب بفلتر تاريخ وطباعة.</li>
-<li><b>المرتجع:</b> بيستلمه من السائق أو المكتب بإعطاء كود 6 أرقام بيوصله إشعار <span class="new">جديد</span></li>
-<li>زر واتساب دعم عائم، واختيار 970 أو 972 لما يفتح واتساب.</li>
-</ul>
-<div class="why"><h3>القواعد وليش</h3><ul>
-<li><b>التاجر بيكتب المبلغ الكامل شامل التوصيل.</b> بضاعة 200 وتوصيل 20 يعني بيكتب 220. الشركة بتاخذ رسومها والباقي للتاجر. ما في خصومات توصيل أبداً. المبلغ ما بصير أقل من الرسوم.</li>
-<li><b>الرسوم حسب المنطقة:</b> الضفة 20، ضواحي القدس 20، القدس الشرقية 30، الداخل 70 (الأدمن بيعدّلها). بعض التجار إلهم سعر خاص لكل منطقة. السعر بينحفظ عالطلب وقت إنشائه.</li>
-<li><b>الطرود الكبيرة (CBM):</b> المستودع ممكن يسعّرها بالحجم، والتاجر بيوصله إشعار وبيقدر يلغي.</li>
-<li>التعديل والإلغاء مسموح بس قبل ما السائق يستلم.</li>
-<li>فلوس الطرد بتصير "جاهزة" للتاجر بس بعد ما السائق يسلّمها للمحاسب، مش لحظة التوصيل. هيك ما بندفع فلوس لسا مش عنا.</li>
-<li>بأي نوع، التاجر بيدفع رسوم التوصيل بس. البضاعة الراجعة (استبدال، إحضار، جزئي) بتصير "طرد راجع" بدون رسوم.</li>
-</ul></div>
-<div class="try"><h3>جرّبها هسا</h3><ol>
-<li>فوت بحساب تاجر تجريبي على التطبيق، وأضف عنوان استلام عالخريطة.</li>
-<li>اعمل طلب تسليم: اكتب رقم مستلم قديم وشوف الاقتراحات، مبلغ 120، قطعتين.</li>
-<li>شوف رقم الطرد بالنافذة اللي بتطلع، وارجع للرئيسية: الطرد تحت "جديد".</li>
-<li>عدّل رقم الهاتف، وبعدين جرّب تعدّل بعد ما السائق يستلم (لازم ينرفض).</li>
-</ol></div>
-</div>
-<figure class="shots"><img src="img/m_home.jpg" alt="رئيسية التاجر"><figcaption>الرئيسية الحالية</figcaption><img src="img/m_coll.jpg" alt="تبويب التحصيل"><figcaption>تبويب التحصيل</figcaption></figure>
-</div></section>
-
-<section class="band alt" id="merchant-tour"><div class="in">
-<h2>جولة بتطبيق التاجر، شاشة شاشة</h2>
-<p class="lead">صور من التطبيق الحالي على السيرفر الحقيقي. تحت كل صورة شو فيها وليش موجودة.</p>
-<div class="tour">
-<figure class="tc"><img src="img/b1_0.jpg" alt="أيقونة التطبيق" style="max-width:160px"><figcaption><b>أيقونة التطبيق</b>شعار كوبرا الكحلي (الطريق مع السهم). نفس الأيقونة للتاجر والسائق والموزّع: تطبيق واحد، وكل واحد بيشوف شاشاته حسب حسابه.</figcaption></figure>
-<figure class="tc"><img src="img/b1_1.jpg" alt="الرئيسية"><figcaption><b>الرئيسية: الكروت الخمسة</b>فوق: اسم التاجر ورقمه وأزرار الإعدادات والإشعارات. الكروت: <i>قيمة جميع الطرود في الشركة</i> (طرود استلمناها ولسا ما توصّلت)، <i>طرود اليوم</i>، <i>طرود البدل</i> (استبدال لسا ما خلص)، <i>المال الجاهز للاستلام</i> (فلوس صارت عند الشركة وبيقدر يطلبها)، و<i>تحصيلات تم طلبها</i>. زر الواتساب الأخضر للدعم.</figcaption></figure>
-<figure class="tc"><img src="img/b1_2.jpg" alt="مربعات الحالات"><figcaption><b>الرئيسية: مربعات الحالات</b>تحت الكروت، كل مربع مجموعة مع عدد الطرود ومبلغها: طلبات جديدة، تم استلام الشحنة، في الفرع، جاري التوصيل، تم التوصيل، مرفوض، مؤجل. الضغط على أي مربع بيفتح الطرود مفلترة عليه.</figcaption></figure>
-<figure class="tc"><img src="img/b1_3.jpg" alt="باقي المربعات"><figcaption><b>باقي المربعات</b>عالق (فشل لسبب ثاني أو قطع ناقصة)، تبديل، مرتجعات. الألوان: أحمر مشكلة، أصفر بستنى، أخضر تمام، بنفسجي راجع.</figcaption></figure>
-<figure class="tc"><img src="img/b1_4.jpg" alt="الطرود"><figcaption><b>تبويب الطرود</b>بحث برقم التتبع أو اسم المستلم، زر تصفية، وشرائح المجموعات (الكل، طلبات جديدة، تم استلام الشحنة...). كل كرت فيه: رقم الطرد وحالته (مثلاً "مكتمل")، المستلم ومدينته، اتصال وواتساب، ثلاث مبالغ (التحصيل، رسوم التوصيل، يصلك)، وأزرار التفاصيل والسجل والمشاركة.</figcaption></figure>
-<figure class="tc"><img src="img/b1_5.jpg" alt="التحصيل"><figcaption><b>تبويب التحصيل</b>كرت المال الجاهز للاستلام وزر طلبه. <i>تحصيلات جاري تسليمها</i>: الدفعات اللي بالطريق مع سائق. <i>كشف تحصيلات كامل</i> بين تاريخين مع طباعة. <i>تقارير التحصيل</i>: كل دفعة استلمها التاجر بتفاصيل طرودها.</figcaption></figure>
-<figure class="tc"><img src="img/b1_6.jpg" alt="الإعدادات"><figcaption><b>الإعدادات</b>بيانات الحساب، اللغة (تلقائي، عربي، إنجليزي)، والمظهر (تلقائي، داكن، فاتح). التطبيق كله بينقلب يمين ويسار حسب اللغة.</figcaption></figure>
-<figure class="tc"><img src="img/b1_7.jpg" alt="باقي الإعدادات"><figcaption><b>باقي الإعدادات</b>عناوين الاستلام (المحل عالخريطة، وممكن أكثر من عنوان)، تغيير كلمة المرور (بتطلّع من باقي الأجهزة)، حالة الخادم (متصل أو لأ)، تسجيل الخروج، ورقم النسخة.</figcaption></figure>
-<figure class="tc"><img src="img/b1_8.jpg" alt="الإشعارات"><figcaption><b>الإشعارات</b>كل تغيير على طرد بيوصل هون وعالتلفون. لاحظ <i>كود الاستلام</i>: لما حدا جاي يسلّم التاجر فلوس أو مرتجع، بيوصله كود 6 أرقام بيعطيه للي سلّمه. وبعدها "وصلتك دفعة" بالمبلغ.</figcaption></figure>
-<figure class="tc"><img src="img/b1_9.jpg" alt="طلب جديد 1"><figcaption><b>طلب جديد، 1: نوع الطرد</b>تسليم، استبدال، إحضار، أو تسليم جزئي. تحت كل نوع سطر بيشرحه. الشريط تحت ثابت: عدد القطع، إجمالي التحصيل، وزر إنشاء الطلب.</figcaption></figure>
-<figure class="tc"><img src="img/b1_10.jpg" alt="طلب جديد 2"><figcaption><b>2: المستلم</b>الاسم، الهاتف (لما يكتب بتطلع اقتراحات من طلبات قديمة وبتعبّي كل شي)، المدينة، والعنوان بالتفصيل (المنطقة والشارع والبناية والعلامة المميزة).</figcaption></figure>
-<figure class="tc"><img src="img/b1_11.jpg" alt="طلب جديد 3"><figcaption><b>3: المعلومات المالية</b>المبلغ الكامل اللي بدنا نحصّله من المستلم شامل التوصيل (بضاعة 200 وتوصيل 20 يعني 220). الكرت الكحلي بيوضّح: هاد اللي بيدفعه المستلم وبيحصّله السائق.</figcaption></figure>
-<figure class="tc"><img src="img/b1_12.jpg" alt="طلب جديد 3 و4"><figcaption><b>3 و4: ما يصلك والقطع</b><i>ما يصلك</i> بيظهر بعد ما يختار المدينة: المبلغ ناقص رسوم التوصيل، وبيوصله بعد التسليم. بعدها عدد القطع، وبكل طرد رسوم توصيل وحدة مهما كانت القطع.</figcaption></figure>
-<figure class="tc"><img src="img/b1_13.jpg" alt="الستيكرات"><figcaption><b>4: أرقام القطع والمحتويات</b>كل قطعة إلها خانة ستيكر مع زر مسح. القطعة اللي ما انمسحت بتضل "فاضي لحد ما ينمسح"، والسائق أو المستودع بيمسحها بعدين. إذا ما في ولا ستيكر النظام بيعطي رقم. المحتويات وملاحظة للسائق اختياريات.</figcaption></figure>
-<figure class="tc"><img src="img/b1_14.jpg" alt="كيف يصل الطلب"><figcaption><b>5: كيف يصلنا الطلب؟</b><i>استلام من عندي</i> (سائق بييجي على عنوان محفوظ، أو "على موقعي الحالي" لهالطلب بس) أو <i>أسلّمه للمستودع</i> بنفسه.</figcaption></figure>
-<figure class="tc"><img src="img/b1_15.jpg" alt="اختيار المدينة"><figcaption><b>اختيار المدينة</b>قائمة بحث فورية بكل المدن والمناطق المفعّلة ("أريحا - شارع عمان"...). الأدمن بيفعّلها من الويب، والسعر بيجي من منطقة المدينة.</figcaption></figure>
-<figure class="tc"><img src="img/b2_0.jpg" alt="بحث المدينة"><figcaption><b>بحث المدينة</b>بيكتب أول حروف ("عصي") وبتطلع المدن والمناطق اللي بتطابق: نابلس - عصيرة الشمالية، عصيرة القبلية. نفس الاسم ممكن يكون بأكثر من محافظة، فالمحافظة دايماً مكتوبة.</figcaption></figure>
-<figure class="tc"><img src="img/b2_1.jpg" alt="زبائن محفوظين"><figcaption><b>زبائن محفوظين</b>بمجرد ما يكتب جزء من رقم الهاتف بيطلع زبون محفوظ من طلب قديم (الاسم، الرقم، المدينة، المنطقة). ضغطة وحدة بتعبّي كل بياناته، وبيقدر يشيل الاقتراح بالـ ×.</figcaption></figure>
-<figure class="tc"><img src="img/b2_2.jpg" alt="الحسبة واضحة"><figcaption><b>الحسبة واضحة</b>كتب 200: المستلم بيدفع 200 والسائق بيحصّلها. تحت <i>ما يصلك</i>: يُحصّل من المستلم 200، ناقص رسوم التوصيل 20، لك بعد التوصيل 180. الرسوم حسب منطقة المدينة أو سعر التاجر الخاص.</figcaption></figure>
-<figure class="tc"><img src="img/b2_3.jpg" alt="طرد بثلاث قطع"><figcaption><b>طرد بثلاث قطع</b>عدد القطع 3، وكل قطعة إلها خانة رقم تتبع وزر مسح. القطع اللي ما انمسحت بتضل فاضية لحد ما السائق أو المستودع يمسح ستيكرها. رسوم التوصيل وحدة للطرد كله.</figcaption></figure>
-<figure class="tc"><img src="img/b2_4.jpg" alt="عناوين الاستلام"><figcaption><b>عناوين الاستلام</b>قائمة عناوين المحل (نابلس، وسط البلد، "محدد على الخريطة") مع تعديل. لازم يضل عنوان واحد على الأقل. وتحت نموذج عنوان جديد: المدينة، تفاصيل العنوان، والموقع على الخريطة (اختياري بس بيخلّي السائق يوصل لمحلك على طول).</figcaption></figure>
-<figure class="tc"><img src="img/b2_5.jpg" alt="تحديد الموقع"><figcaption><b>تحديد الموقع</b>"موقعي الحالي" بياخذ الـ GPS ("عم ندوّر على موقعك...")، أو "اختار على الخريطة" بيحط دبوس يدوي.</figcaption></figure>
-<figure class="tc"><img src="img/b2_6.jpg" alt="الموقع محدد"><figcaption><b>الموقع محدد</b>بيصير الكرت أخضر "الموقع محدد على الخريطة" مع زر <i>شوفه</i>، وبيقدر يغيّر على الخريطة أو يشيل الموقع، وبعدين حفظ.</figcaption></figure>
-<figure class="tc"><img src="img/b2_7.jpg" alt="شوفه على الخريطة"><figcaption><b>شوفه على الخريطة</b>زر "شوفه" بيفتح الإحداثيات بتطبيق الخرائط، وهيك التاجر بيتأكد إنه الدبوس على محله بالزبط. نفس النقطة بتطلع عند السائق.</figcaption></figure>
-<figure class="tc"><img src="img/b2_8.jpg" alt="كشف تحصيلات كامل"><figcaption><b>كشف تحصيلات كامل</b>كل الدفعات اللي استلمها التاجر بالأيام، طرد طرد. اختصارات: آخر 7 أيام، هالشهر، الشهر الماضي، أو من تاريخ لتاريخ. إذا ما في دفعات بيقول "ما استلمت أي دفعة بهالأيام".</figcaption></figure>
-<figure class="tc"><img src="img/b2_9.jpg" alt="الكشف مع نتائج"><figcaption><b>الكشف مع نتائج</b>المجموع فوق: عدد الطرود، مجموع الطرود، رسوم الإرجاع المخصومة، وصافي اللي استلمه. تحت: كل دفعة برقمها وتاريخها ومبلغها والطرود اللي فيها، وزر طباعة.</figcaption></figure>
-<figure class="tc"><img src="img/b2_10.jpg" alt="الطباعة"><figcaption><b>الطباعة</b>الكشف بيطلع كصفحة A4 جاهزة للطباعة أو الحفظ PDF: بيانات التاجر، الفترة، المجاميع، وجدول لكل دفعة بطرودها.</figcaption></figure>
-<figure class="tc"><img src="img/b2_11.jpg" alt="تقرير التحصيل لدفعة"><figcaption><b>تقرير التحصيل لدفعة</b>دفعة بالطريق مع سائق: اسم السائق ورقمه للاتصال، وتذكير: لما تستلم المصاري أعطِ الكود اللي بالإشعارات بس بعد ما تستلم. بيقدر يلغي الطلب قبل التسليم. تحت: تفاصيل الدفعة (التاريخ، الطريقة، المجموع، رسوم الإرجاع، المبلغ المدفوع)، طباعة، والطرود المدفوعة.</figcaption></figure>
-</div>
-</div></section>
-
-<section class="band" id="driver"><div class="in role">
-<div>
-<h2>السائق: نفس التطبيق، شاشات السائق</h2>
-<p class="lead">التطبيق ما بيشتغل للسائق إلا والموقع مفعّل. الرئيسية فيها عدادات (للتوصيل، للأخذ من المستودع، للاستلام، مرتجعات)، بحث، وتجميع حسب المدينة والمنطقة، وعمر كل طرد.</p>
-<h3>شو بيعمل</h3>
-<ul>
-<li><b>طرود للاستلام:</b> الطلب الجديد بيروح تلقائياً لأقرب سائق (موقعه أحدث من 30 دقيقة وأقرب من 20 كم)، وأي سائق بيقدر ياخذ طرد مفتوح. أول واحد بياخذه.</li>
-<li><b>الاستلام بالمسح:</b> بيمسح كل قطعة. الطرد بيضل عنده تحت "معي للمستودع" لحد ما المستودع يأكد الوصول.</li>
-<li><b>التوصيل:</b> بياخذ الطرد من المستودع بالمسح، بيتصل أو بيبعت واتساب، بيفتح موقع المستلم إذا محفوظ، وبيضغط "تم التسليم" (بدون مسح).</li>
-<li><b>تسليم جزئي:</b> بيسجّل كم قطعة انأخذت وكم حصّل. <b>إحضار بضاعة:</b> بيلزق ستيكر شركة عالبضاعة وبيمسحه.</li>
-<li><b>فشل:</b> بيختار السبب (ما رد، عنوان غلط، رفض، ما قدر يدفع، طلب تأجيل <span class="new">جديد</span>). الطرد بيضل معه، بيشوف حل التاجر، و"حاول مرة ثانية".</li>
-<li><b>تحويل لسائق ثاني:</b> بيطلب، والثاني بيقبل بمسح الباركود. الموزّع بيوصله إشعار.</li>
-<li><b>محفظته:</b> الكاش اللي حصّله، ناقص الدفعات اللي سلّمها للتجار، ناقص مصاريفه المعتمدة. آخر اليوم بيسوّي مع المحاسب.</li>
-<li><b>مصاريف يومية:</b> بنزين، موقف، أكل، صيانة، مع صورة الوصل.</li>
-<li><b>تسليم مرتجع أو دفعة للتاجر:</b> التاجر بيعطيه كود 6 أرقام وهو بيدخله.</li>
-<li>خريطة فيها باقي السائقين (الأدمن بيقدر يطفيها)، وتغيير باركود قطعة إذا الستيكر غلط.</li>
-</ul>
-<div class="why"><h3>القواعد وليش</h3><ul>
-<li><b>3 محاولات بالكثير لكل طرد</b>، والطرد بيضل مع السائق بينهم، عشان ما يروح ويرجع عالمستودع كل مرة.</li>
-<li>بعد آخر محاولة، الشركة بتقرر مع التاجر: يرجع أو ينبعت مرة ثانية <span class="new">جديد</span></li>
-<li>كل تسليم كاش بكود 6 أرقام بيوصل للمستلم بإشعار، صالح 15 دقيقة و5 محاولات. ما في أوراق ولا تواقيع.</li>
-<li>الموقع بيظهر وهو فاتح التطبيق بس، وبنحفظ آخر نقطة بس، بدون تاريخ تحركات.</li>
-<li>الدفع بالبطاقة (NFC) مجهّز بالكود بس مطفي لحد ما نختار بنك.</li>
-</ul></div>
-<div class="try"><h3>جرّبها هسا</h3><ol>
-<li>فوت بحساب سائق وفعّل الموقع.</li>
-<li>من "طرود للاستلام" خذ طلب التاجر، وامسح أو اكتب رقم كل قطعة.</li>
-<li>شوف الطرد تحت "معي للمستودع".</li>
-<li>بعد ما الموزّع يعيّنك، خذه من المستودع، اعمل فشل "ما رد"، شوف حل التاجر، وبعدين حاول ثاني وسلّم.</li>
-<li>افتح المحفظة وشوف المبلغ انضاف.</li>
-</ol></div>
-</div>
-<figure class="shots"><img src="img/d_home.jpg" alt="رئيسية السائق"><figcaption>رئيسية السائق</figcaption><img src="img/d_kept.jpg" alt="محاولة فاشلة"><figcaption>محاولة فاشلة، الطرد معه</figcaption><img src="img/m_sol.jpg" alt="حل التاجر"><figcaption>التاجر بيكتب حل</figcaption><img src="img/d_tr.jpg" alt="تحويل"><figcaption>تحويل بين سائقين</figcaption></figure>
-</div></section>
-
-<section class="band alt" id="driver-tour"><div class="in">
-<h2>جولة بتطبيق السائق، شاشة شاشة</h2>
-<p class="lead">صور من حساب سائق على السيرفر الحقيقي. كرت المهمة نفسه (تسليم، فشل، حاول ثاني) موجود بالصور فوق بقسم السائق.</p>
-<div class="tour">
-<figure class="tc"><img src="img/b3_0.jpg" alt="الرئيسية: فوق"><figcaption><b>الرئيسية: فوق</b>اسم السائق ورقمه، وأزرار الإعدادات والإشعارات والمسح. الكرت الكحلي <i>محفظتي</i>: الكاش اللي معه وكم طلب. بعدها <i>نقل الطرود</i> لسائق ثاني و<i>خريطة السائقين</i>، وتنبيه "موقعك ظاهر للشركة طالما التطبيق مفتوح". ثم <i>طرود للاستلام</i> (المفتوحة القريبة) و<i>مصاريفي اليومية</i>.</figcaption></figure>
-<figure class="tc"><img src="img/b3_1.jpg" alt="الرئيسية: المهام"><figcaption><b>الرئيسية: المهام</b>تبويبين: <i>الحالية</i> و<i>السابقة</i>. بالحالية خمس عدادات: معي للتوصيل، آخذها من المستودع، استلام من التجار، إرجاع للتجار، معي للمستودع (طرد استلمه ولسا المستودع ما أكّده). كل عداد بيفتح قائمة كروت المهام. إذا ما في شي: "لا توجد مهام بعد".</figcaption></figure>
-<figure class="tc"><img src="img/b3_2.jpg" alt="محفظتي"><figcaption><b>محفظتي</b>الرصيد بالشيكل، وتحته الحسبة: المحصّل من الطلبات، ودفعات للتجار. الكاش اللي بيحصّله بيزيد الرصيد، والدفعات اللي بيسلّمها للتجار بتنقّصه، والتسوية مع المحاسب بترجّعه صفر. <i>دفعات لتوصلها</i>: كل دفعة تاجر معه (رقمها، التاجر، المدينة، المبلغ) مع اتصال وخريطة.</figcaption></figure>
-<figure class="tc"><img src="img/b3_3.jpg" alt="تسليم دفعة بكود"><figcaption><b>تسليم دفعة بكود</b>لما يوصل للتاجر بيضغط <i>ابعث للتاجر كود</i>: التاجر بيوصله كود 6 أرقام بإشعار، وبعد ما يستلم المصاري بيعطيه للسائق اللي بيدخله. تحت: النقد المحصّل من آخر تسوية، وآخر التسويات (استلمت 30 من المحاسب، سلّمت 200).</figcaption></figure>
-<figure class="tc"><img src="img/b3_4.jpg" alt="المهام السابقة"><figcaption><b>المهام السابقة</b>فلاتر: الكل، تمت، ما تسلّمت، وبحث برقم الطرد أو الاسم أو الهاتف أو المدينة. كل كرت: رقم الطرد ونوع المهمة (توصيل)، وقت التسليم، المستلم وعنوانه ورقمه، المبلغ المطلوب تحصيله، عدد القطع، والمحتويات.</figcaption></figure>
-<figure class="tc"><img src="img/b3_5.jpg" alt="المصاريف اليومية"><figcaption><b>المصاريف اليومية</b>مصاريف اليوم فوق، وزر <i>إضافة مصروف</i> (الصنف، المبلغ، ملاحظة، صورة الوصل). القائمة مقسمة بالأيام مع المجموع، وكل مصروف بحالته: بستنى، موافق، مرفوض، أو "تمت التسوية". الموافق عليه بينخصم من الكاش اللي بيسلّمه للمحاسب.</figcaption></figure>
-<figure class="tc"><img src="img/b3_6.jpg" alt="طرود للاستلام"><figcaption><b>طرود للاستلام</b>طرود عند التجار ما إلها سائق لسا. الأقرب إلك أول، واللي بياخذها أول بتصير إله. الطرد الجديد بيروح تلقائياً لأقرب سائق إذا في، وإذا لأ بيضل هون.</figcaption></figure>
-<figure class="tc"><img src="img/b3_7.jpg" alt="نقل الطرود"><figcaption><b>نقل الطرود</b>طلبات نقل الطرود بين السائقين، الطالعة والجاية. السائق بيطلب يسلّم طرد معه لزميل، والزميل بيقبل بمسح الباركود أو برفض. الموزّع بيوصله إشعار.</figcaption></figure>
-<figure class="tc"><img src="img/b3_8.jpg" alt="خريطة السائقين"><figcaption><b>خريطة السائقين</b>خريطة فيها مكانك ("أنت"، آخر تحديث) ومكان باقي السائقين إذا الشركة مفعّلة "السائقين بيشوفوا بعض". اللي ما شارك موقعه آخر 12 ساعة ما بيطلع.</figcaption></figure>
-<figure class="tc"><img src="img/b3_9.jpg" alt="مسح طرد"><figcaption><b>مسح طرد</b>الكاميرا بتقرأ الباركود أو الـ QR، مع فلاش للعتمة، وخانة "أو اكتب الرقم" إذا الستيكر مخربط. المسح بيفتح الطرد أو بيعمل الخطوة: استلام، أخذ من المستودع، أو قبول نقل.</figcaption></figure>
-<figure class="tc"><img src="img/b3_10.jpg" alt="إعدادات السائق"><figcaption><b>إعدادات السائق</b>نفس إعدادات التاجر بس مكتوب "سائق" تحت الاسم: اللغة، المظهر، تغيير كلمة المرور، حالة الخادم.</figcaption></figure>
-<figure class="tc"><img src="img/b3_11.jpg" alt="باقي الإعدادات"><figcaption><b>باقي الإعدادات</b>حالة الخادم مع "حاول مرة أخرى"، تسجيل الخروج، ورقم النسخة. إذا النسخة أقدم من المسموح التطبيق بيوقف وبيطلب تحديث.</figcaption></figure>
-</div>
-</div></section>
-<section class="band" id="warehouse"><div class="in role wide">
-<div>
-<h2>المستودع والموزّع</h2>
-<p class="lead">الموزّع شغله على الويب، وكل شاشاته موجودة كمان بالتطبيق. هو اللي بيستقبل، بيقيس، بيعيّن، وبيحل المشاكل.</p>
-<h3>شو بيعمل</h3>
-<ul>
-<li><b>الوارد للمستودع:</b> بيمسح أي قطعة بمربع البحث، ولما كل القطع تنمسح الوصول بيتأكد لحاله. إذا قطع ناقصة بيصير "عالق" مع ملاحظة للتاجر (كمّل، رجّع، أو وصلت القطع).</li>
-<li><b>التسليم بالمستودع:</b> طرود التجار اللي جابوها بإيدهم.</li>
-<li><b>التعيين:</b> استلامات، توصيلات، ومرتجعات، كل وحدة فيها "معيّن" و"مش معيّن".</li>
-<li><b>القياس:</b> طول × عرض × ارتفاع لكل كرتونة، ويقرر عادي أو CBM، وبيقدر يغيّر السعر لطرد واحد.</li>
-<li><b>التوصيلات الفاشلة:</b> بيأكد إنه الطرد رجع، وبعدها إعادة إرسال أو إرجاع للتاجر.</li>
-<li><b>ابحث عن طرد:</b> مسح بيفتح نافذة بكل معلومات الطرد وقطعه.</li>
-<li><b>الخريطة:</b> كل السائقين بسيارة واسم.</li>
-<li><b>تغيير باركود قطعة:</b> وكل المعنيين بيوصلهم إشعار.</li>
-<li><b>Excel:</b> رفع طرود بالجملة لشركة شريكة، وتنزيل الطرود المفلترة لتسليمها لشركة ثانية.</li>
-</ul>
-<div class="why"><h3>القواعد وليش</h3><ul>
-<li>كل باركود فريد بكل النظام. القطع التابعة اللي ما انمسحت بتضل فاضية لحد أول مسح.</li>
-<li>السائق بيمسح بس الطرود المعيّنة إله.</li>
-<li>مستودع واحد هسا، النقل بين الفروع بنضيفه لما يصير في فرع ثاني.</li>
-</ul></div>
-<div class="try"><h3>جرّبها هسا</h3><ol>
-<li>افتح <a href="https://coobra-express.com">coobra-express.com</a> بحساب موزّع.</li>
-<li>الوارد للمستودع: امسح أو اكتب رقم طرد السائق، أكّد الوصول.</li>
-<li>التوصيلات: عيّن الطرد لسائق، وافتح الخريطة وشوف السائق.</li>
-<li>من القائمة الجانبية "ابحث عن طرد" واكتب نفس الرقم.</li>
-</ol></div>
-</div>
-<figure class="shots"><img src="img/w_arr.jpg" alt="الوارد للمستودع"><figcaption>الوارد للمستودع</figcaption><img src="img/w_track.jpg" alt="تتبع السائقين"><figcaption>تتبع السائقين</figcaption><img src="img/w_measure.jpg" alt="القياس"><figcaption>قياس طرد CBM</figcaption></figure>
-</div></section>
-
-<section class="band" id="dispatcher-tour"><div class="in">
-<h2>جولة المنسق (الموزّع)، على التطبيق والويب</h2>
-<p class="lead">المنسق هو اللي ماسك المستودع والتعيين. كل شاشاته موجودة بالتطبيق وبالويب، وبيشتغل من اللي بريحه.</p>
-<div class="tour">
-<figure class="tc"><img src="img/b4_1.jpg" alt="المنسق على التطبيق: فوق"><figcaption><b>المنسق على التطبيق: فوق</b>نفس التطبيق، بس بحساب منسق (Dispatcher) بتطلع شاشاته. فوق زر كبير <i>مسح الطرود الواصلة</i>: بيمسح أو بيكتب رقم كل قطعة، والطرد بيتسجّل واصل للمستودع لما تخلص كل قطعه. بعدها كروت بالعدد: <i>الوصول إلى المستودع</i> (مستنية عالباب، ومعلّقة بنقص قطع)، <i>التسليم في المستودع</i> (طرود جابها التاجر بإيده)، و<i>التوصيلات الفاشلة</i>.</figcaption></figure>
-<figure class="tc"><img src="img/b4_0.jpg" alt="المنسق على التطبيق: باقي الكروت"><figcaption><b>المنسق على التطبيق: باقي الكروت</b><i>الاستلام من التجار</i> و<i>التوصيل للمستلمين</i> (كل وحدة: بدون سائق، ومسندة لسائق)، <i>الإرجاع للتجار</i>، <i>نظرة عامة على الطلبات</i>، <i>البحث في كل الطلبات</i>، و<i>الطلبات المسلّمة والتحصيل</i>. كل كرت بيفتح نفس الشاشة اللي عالويب، فالمنسق بيقدر يشتغل من المستودع بالتلفون بس.</figcaption></figure>
-<figure class="tc wide"><img src="img/b4_2.jpg" alt="المنسق على الويب: الرئيسية"><figcaption><b>المنسق على الويب: الرئيسية</b>coobra-express.com بحساب منسق. القائمة الجانبية: <i>ابحث عن طرد</i> (نافذة مسح سريعة)، ومجموعتين. <b style="display:inline;font-size:inherit">الطلبات:</b> نظرة عامة، البحث في كل الطلبات، الطلبات المسلّمة والتحصيل، ملفات إكسل للطرود (رفع وتنزيل لشركات شريكة)، أسعار CBM، وخريطة السائقين. <b style="display:inline;font-size:inherit">المستودع والتوصيل:</b> الاستلام من التجار، التسليم في المستودع، الوصول إلى المستودع، التوصيل للمستلمين، التوصيلات الفاشلة، الإرجاع للتجار. نفس الروابط كبطاقات بالنص.</figcaption></figure>
-<figure class="tc wide"><img src="img/b4_3.jpg" alt="حالة الخادم"><figcaption><b>حالة الخادم</b>تحت الرئيسية مربع <i>حالة الخادم</i>: متصل بالخادم، وقاعدة البيانات تعمل. إذا صار أحمر، المشكلة بالسيرفر مش بالمتصفح. الموقع فيه وضع داكن وفاتح، وعربي وإنجليزي من أسفل القائمة.</figcaption></figure>
-</div>
-</div></section>
-<section class="band alt" id="accountant"><div class="in cols">
-<div>
-<h2>المحاسب: الويب</h2>
-<ul>
-<li><b>الكاش:</b> لكل سائق رصيده. التسوية آخر اليوم: السائق بيعطيه الكود والرصيد بيرجع صفر.</li>
-<li><b>المصاريف:</b> بيشوف صورة الوصل وبيوافق أو بيرفض. الموافق عليه بينخصم من الكاش اللي بيسلّمه السائق.</li>
-<li><b>دفعات التجار:</b> طلبات الدفع، تسليم بالمكتب بكود التاجر، أو تحويل بنكي على الـ IBAN.</li>
-<li><b>كشف حساب لكل تاجر</b> بفلتر تاريخ وطباعة، وكل دفعة بتفاصيل طرودها.</li>
-<li>رقم واتساب الدعم من الإعدادات.</li>
-</ul>
-<div class="try"><h3>جرّبها هسا</h3><ol>
-<li>الكاش ← السائق ← سوّي، والسائق بيقرأ الكود من الإشعار.</li>
-<li>التاجر بيطلب دفعة من تبويب التحصيل، وانت سلّمها بالمكتب بكوده.</li>
-<li>افتح كشف حساب التاجر واطبعه.</li>
-</ol></div>
-</div>
-<div id="admin">
-<h2>الأدمن: الويب</h2>
-<ul>
-<li><b>الحسابات:</b> موظفين (موزّع، محاسب، سائق) ومراجعة التجار الجدد.</li>
-<li><b>المدن والأماكن:</b> 769 مكان مستورد، تفعيل وإيقاف بالجملة، 50 بالصفحة. في 26 مكان عليهم علامة "مش متأكد" لازم حدا يراجعهم.</li>
-<li><b>الأسعار:</b> سعر لكل منطقة، سعر خاص لكل تاجر، أسعار CBM، ورسوم الإرجاع.</li>
-<li><b>الإعدادات:</b> السائقين بيشوفوا بعض عالخريطة أو لأ.</li>
-</ul>
-<div class="warn">ملف السيناريو القديم <code>ali-setup/full-test-scenario-ar.md</code> فيه خصومات توصيل وتقرير تحصيل مطبوع وأوراق توقيع. هدول انشالوا، وصار محلهم المحفظة وأكواد الـ 6 أرقام.</div>
-</div>
-</div></section>
-
-<section class="band" id="finance-tour"><div class="in">
-<h2>جولة المحاسب والأدمن على الويب</h2>
-<p class="lead">المحاسب بيشوف مجموعة <b>المالية</b> بس. الأدمن بيشوف كل شي: الطلبات، المالية، والإدارة. تحت كل صورة شرح، وتحتهم شرح كل صفحة من جوّا.</p>
-<div class="tour">
-<figure class="tc wide"><img src="img/b5_0.jpg" alt="رئيسية المحاسب"><figcaption><b>رئيسية المحاسب</b>كرت "المالية: من هنا تُدار إيداعات النقد من السائقين ودفعات التجار ورسوم التوصيل". ست بطاقات: محافظ السائقين، مصاريف السائقين، الدفع للتجار، المناطق والمدن ورسوم التوصيل، أسعار التوصيل للتجار، ورسوم الإرجاع. فوق زر الإشعارات بالعدد، وتحت حالة الخادم، وبالقائمة اللغة والمظهر وتسجيل الخروج.</figcaption></figure>
-<figure class="tc wide"><img src="img/b5_1.jpg" alt="رئيسية الأدمن"><figcaption><b>رئيسية الأدمن</b>"مرحباً Admin" مع زر <i>ابحث عن طرد</i>. مجموعة الطلبات (نظرة عامة، البحث، المسلّمة والتحصيل، ملفات إكسل، أسعار CBM، خريطة السائقين) ومجموعة المالية كاملة. الأدمن بيشوف صفحات المنسق والمحاسب للمتابعة، بس شغل المستودع اليومي للمنسق والتسوية للمحاسب.</figcaption></figure>
-<figure class="tc wide"><img src="img/b5_2.jpg" alt="الإدارة"><figcaption><b>الإدارة: إدارة الحسابات</b>آخر الصفحة عند الأدمن بس: إدارة الحسابات، وتحتها حالة الخادم.</figcaption></figure>
-</div>
-<h3>شو جوّا كل صفحة</h3>
-<div class="scroll"><table><tbody>
-<tr><td class="n">محافظ السائقين</td><td>جدول لكل سائق: المحصّل، عدد الطلبات، المدفوع للتجار، الرصيد، والدفعات اللي لازم يوصلها. بتفتح سائق بتشوف رصيده وكل طلب بمرحلته (مع المستلم، مع السائق، عند الشركة، اندفع للتاجر) مع بحث. <b>التسوية آخر اليوم:</b> إذا الرصيد موجب السائق بيدفع للشركة، وإذا سالب الشركة بتدفعله، والمصاريف الموافق عليها بتنخصم. التأكيد بكود 6 أرقام بيوصل للسائق. المحاسب بس بيسوّي، والأدمن بيتابع.</td></tr>
-<tr><td class="n">مصاريف السائقين</td><td>كل مصروف بصنفه ومبلغه وملاحظته وصورة الوصل. موافقة أو رفض مع سبب، والسائق بيوصله إشعار. الموافق عليه بيدخل بالتسوية الجاية.</td></tr>
-<tr><td class="n">الدفع للتجار</td><td>فوق: الدفعات اللي لسا ما وصلت للتاجر (جاهزة بالمكتب، بستنى سائق، مع السائق) وطلبات التجار. تحت: لكل تاجر المبلغ عند الشركة، الطلبات، رسوم الإرجاع، والصافي. صفحة التاجر: تجهيز دفعة كاش (بالمكتب أو مع سائق) أو تحويل بنكي على الـ IBAN، التسليم بالمكتب بكود التاجر، تفاصيل كل دفعة مع طباعة، وكشف حساب بين تاريخين.</td></tr>
-<tr><td class="n">المناطق والمدن ورسوم التوصيل</td><td>المناطق (الضفة، القدس، الداخل...) ورسم كل منطقة. كل مدينة تابعة لمنطقة، وممكن يكون إلها رسم خاص. تغيير الرسوم بيمشي على الطلبات الجديدة بس. المدن مع بحث، تفعيل وإيقاف بالجملة، و50 بالصفحة، وصفحة للأحياء. وهون رقم واتساب الدعم اللي بيفتحه الزر الأخضر بالتطبيق، وإذا فاضي الزر بيختفي.</td></tr>
-<tr><td class="n">أسعار التوصيل للتجار</td><td>جدول التجار والمناطق. لكل تاجر بتحط سعر خاص لكل منطقة (17 بدل 20 مثلاً)، وما بيصير أعلى من رسم المنطقة. إذا شلت السعر بيرجع للرسم العادي. التغيير على الطلبات الجديدة بس.</td></tr>
-<tr><td class="n">رسوم الإرجاع</td><td>كم بتاخذ الشركة على كل طرد راجع للتاجر، وصفر إذا ما حطيت إشي. بتنخصم من دفعته الجاية. الطلب بينسخ الرسم وقت ما ينقرر إرجاعه، فالتغيير ما بيأثر على اللي راجعين. لكل تاجر سجل تغييرات: مين غيّر ووقتيش.</td></tr>
-<tr><td class="n">إدارة الحسابات</td><td>حساب جديد: الاسم، الرقم، الدور (سائق، منسق، أدمن...)، وكلمة سر أولية 8 خانات أو أكثر بتعطيها للشخص بإيدك. قائمة كل الحسابات مع الحالة (فعّال أو موقوف)، إيقاف وتفعيل، وتعيين كلمة سر جديدة بتطلّعه من باقي الأجهزة. وكمان مراجعة التجار الجدد وتفعيلهم.</td></tr>
-</tbody></table></div>
-</div></section>
-<section class="band alt" id="pages"><div class="in">
-<h2>كل الصفحات، صفحة صفحة</h2>
-<p class="lead">هاي القائمة مأخوذة من الكود نفسه: كل شاشة بالتطبيق وكل صفحة بالويب، مين بيشوفها وشو فيها.</p>
-<div class="cols">
-<div>
-<h3>تطبيق التاجر</h3>
-<div class="scroll"><table><tbody>
-<tr><td class="n">الدخول والتسجيل</td><td>دخول برقم التلفون، تسجيل تاجر جديد مع عنوان المحل، وشاشة "حسابك قيد المراجعة" لحد ما الأدمن يفعّله</td></tr>
-<tr><td class="n">الرئيسية</td><td>شعار كوبرا، 5 كروت: قيمة جميع الطرود في الشركة، طرود اليوم، طرود البدل، المال الجاهز للاستلام، تحصيلات تم طلبها. تحتها مربعات المجموعات، وكل مربع بيفتح الطرود مفلترة</td></tr>
-<tr><td class="n">الطرود</td><td>قائمة كل الطرود مع شرائح المجموعات وبحث</td></tr>
-<tr><td class="n">زر (+) طلب جديد</td><td>النوع، المستلم مع الاقتراحات، المدينة والمنطقة، العنوان، المبلغ الكامل، المحتويات، القطع والستيكرات، استلام أو تسليم، عنوان الاستلام أو موقعي الحالي. بعد الحفظ نافذة فيها رقم الطرد وطباعة ستيكر وإضافة طلب ثاني</td></tr>
-<tr><td class="n">تفاصيل الطرد</td><td>الحالة وتاريخ الطرد خطوة خطوة، القطع وباركوداتها، المبلغ والرسوم وصافي التاجر، كرت التحصيل (جاهز، بالطريق، مكتمل) وزر طلب الفلوس، حل للسائق إذا فشل، اختيار طريقة الإرجاع، إلغاء</td></tr>
-<tr><td class="n">تعديل الطرد</td><td>نفس النموذج، قبل ما السائق يستلم بس</td></tr>
-<tr><td class="n">التحصيل</td><td>المبلغ الجاهز، زر طلب تحصيل، تقارير التحصيل السابقة</td></tr>
-<tr><td class="n">طلب تحصيل</td><td>اختيار طرد أو الكل، وسائق يوصلها أو من المكتب</td></tr>
-<tr><td class="n">تفاصيل الدفعة</td><td>طرود الدفعة ومبالغها، وطباعة</td></tr>
-<tr><td class="n">كشف الحساب</td><td>كل الحركات بفلتر من تاريخ لتاريخ، وطباعة</td></tr>
-<tr><td class="n">الإشعارات</td><td>كل التحديثات، مع الجرس وعدد غير المقروء</td></tr>
-<tr><td class="n">الإعدادات</td><td>عناوين الاستلام عالخريطة، تغيير كلمة السر، اللغة عربي أو إنجليزي، فاتح أو غامق، حالة السيرفر، خروج</td></tr>
-<tr><td class="n">زر واتساب</td><td>عائم على الرئيسية والطرود والتحصيل، بيفتح رقم الدعم من إعدادات الويب</td></tr>
-</tbody></table></div>
-<h3>تطبيق السائق</h3>
-<div class="scroll"><table><tbody>
-<tr><td class="n">الرئيسية</td><td>كرت "الكاش اللي معي"، عدادات، تبويبات المهام (توصيل، من المستودع، استلامات، مرتجعات، معي للمستودع)، بحث، فلاتر، تجميع بالمدينة، اختيار متعدد "خذ الكل"</td></tr>
-<tr><td class="n">كرت المهمة</td><td>اتصال، واتساب، الموقع عالخريطة، ملاحظة للموزّع، عدّاد محاولات الاتصال، تم التسليم، فشل مع السبب، حاول ثاني، تسليم جزئي، مسح ستيكرات الإحضار، تغيير باركود، تسليم مرتجع بكود التاجر</td></tr>
-<tr><td class="n">طرود للاستلام</td><td>الطرود المفتوحة القريبة، ياخذها بضغطة أو بالمسح</td></tr>
-<tr><td class="n">المسح</td><td>كاميرا مع فلاش أو كتابة الرقم، قطعة قطعة</td></tr>
-<tr><td class="n">تاريخ المهمة</td><td>كل اللي صار عالطرد ومين عمله</td></tr>
-<tr><td class="n">الكاش (المحفظة)</td><td>الرصيد، الدفعات اللي لازم يوصلها للتجار مع كود التسليم، التسوية مع المحاسب</td></tr>
-<tr><td class="n">المصاريف</td><td>إضافة مصروف بصنف ومبلغ وصورة وصل، مجموع اليوم، حالة الموافقة</td></tr>
-<tr><td class="n">التحويلات</td><td>طلبات التحويل الصادرة والواردة، وتحويل جديد لسائق</td></tr>
-<tr><td class="n">خريطة السائقين</td><td>مكانه ومكان باقي السائقين</td></tr>
-<tr><td class="n">الإشعارات والإعدادات</td><td>نفس اللي عند التاجر. وإذا النسخة قديمة التطبيق بيطلب تحديث</td></tr>
-</tbody></table></div>
-<h3>الموزّع على التطبيق</h3>
-<div class="scroll"><table><tbody>
-<tr><td class="n">نفس شاشات الويب</td><td>نظرة عامة، الطرود وتفاصيلها، الموصّلة، الاستلامات، التسليم بالمستودع، الوارد، التوصيلات، الفاشلة، المرتجعات، والمسح مع كرت معلومات الطرد</td></tr>
-</tbody></table></div>
-</div>
-<div>
-<h3>لوحة الويب</h3>
-<div class="scroll"><table><tbody>
-<tr><td class="n">الدخول والرئيسية</td><td>دخول الموظفين، والقائمة بتطلع حسب الدور</td></tr>
-<tr><td colspan="2"><b>الطرود</b> (موزّع وأدمن)</td></tr>
-<tr><td class="n">نظرة عامة</td><td>عدد الطرود بكل حالة، ومين من السائقين ماسك شو</td></tr>
-<tr><td class="n">الطرود</td><td>بحث وفلاتر، كل باركودات القطع، تنزيل Excel</td></tr>
-<tr><td class="n">تفاصيل طرد</td><td>التاريخ، القطع، القياس و CBM، تغيير باركود قطعة</td></tr>
-<tr><td class="n">الموصّلة</td><td>حسب السائق والتاريخ مع المجاميع</td></tr>
-<tr><td class="n">رفع Excel</td><td>نموذج، رفع طرود شركة شريكة، جدول بالأخطاء</td></tr>
-<tr><td class="n">أسعار CBM</td><td>سعر المتر المكعب لكل منطقة ولكل تاجر</td></tr>
-<tr><td class="n">التتبع</td><td>خريطة السائقين، وإعداد "السائقين بيشوفوا بعض"</td></tr>
-<tr><td colspan="2"><b>العمليات</b> (موزّع)</td></tr>
-<tr><td class="n">الاستلامات</td><td>تعيين سائق استلام، معيّن ومش معيّن</td></tr>
-<tr><td class="n">التسليم بالمستودع</td><td>طرود جابها التاجر بإيده</td></tr>
-<tr><td class="n">الوارد للمستودع</td><td>مسح القطع، تأكيد، أو تعليق بنقص قطع</td></tr>
-<tr><td class="n">التوصيلات</td><td>تعيين سائق توصيل</td></tr>
-<tr><td class="n">الفاشلة</td><td>تأكيد الرجوع، إعادة الإرسال، أو الإرجاع</td></tr>
-<tr><td class="n">المرتجعات</td><td>تعيين سائق، أو تسليم بالمكتب بكود التاجر</td></tr>
-<tr><td class="n">ابحث عن طرد</td><td>نافذة من القائمة الجانبية</td></tr>
-<tr><td colspan="2"><b>المالية</b> (محاسب وأدمن)</td></tr>
-<tr><td class="n">الكاش</td><td>أرصدة السائقين، وصفحة لكل سائق للتسوية بكوده</td></tr>
-<tr><td class="n">المصاريف</td><td>مراجعة الوصولات، موافقة أو رفض</td></tr>
-<tr><td class="n">الدفعات</td><td>طلبات التجار، صفحة لكل تاجر، تفاصيل كل دفعة وطباعة، كشف حساب بتاريخ</td></tr>
-<tr><td class="n">الشركة</td><td>المناطق ورسومها، المدن والأماكن (بحث، تفعيل بالجملة)، صفحة الأحياء، رقم واتساب الدعم</td></tr>
-<tr><td class="n">أسعار التجار</td><td>سعر خاص لكل تاجر بكل منطقة</td></tr>
-<tr><td class="n">رسوم الإرجاع</td><td>رسوم الإرجاع لكل تاجر</td></tr>
-<tr><td colspan="2"><b>الإدارة</b> (أدمن)</td></tr>
-<tr><td class="n">الحسابات</td><td>إضافة موظفين، تفعيل وإيقاف، مراجعة التجار الجدد</td></tr>
-<tr><td class="n">الإشعارات</td><td>لكل الموظفين</td></tr>
-</tbody></table></div>
-</div>
-</div>
-</div></section>
-
-<section class="band alt" id="statuses"><div class="in">
-<h2>حالات الطرد</h2>
-<p class="lead">النظام بيستعمل حالات تفصيلية، والتاجر بيشوفها كمجموعات أبسط.</p>
-<div class="scroll"><table>
-<thead><tr><th>مجموعة التاجر</th><th>شو معناها</th></tr></thead>
-<tbody>
-<tr><td class="n">طلبات جديدة</td><td>انعمل، بستنى سائق الاستلام أو إنه التاجر يوصّله</td></tr>
-<tr><td class="n">تم استلام الشحنة</td><td>مع السائق بطريقه للمستودع</td></tr>
-<tr><td class="n">في الفرع</td><td>وصل المستودع</td></tr>
-<tr><td class="n">جاري التوصيل</td><td>مع السائق بطريقه للمستلم</td></tr>
-<tr><td class="n">تم التوصيل</td><td>انسلّم، لحد ما التاجر ياخذ فلوسه (بعدها "مكتمل" تحت الكل)</td></tr>
-<tr><td class="n">مرفوض</td><td>المستلم رفض، وبيضل هون لحد ما الشركة تقرر مع التاجر <span class="new">جديد</span></td></tr>
-<tr><td class="n">مؤجل</td><td>المستلم طلب تأجيل <span class="new">جديد</span></td></tr>
-<tr><td class="n">عالق</td><td>فشل لسبب ثاني (ما رد، عنوان غلط، ما قدر يدفع) أو قطع ناقصة بالمستودع</td></tr>
-<tr><td class="n">تبديل</td><td>طلب استبدال لسا ما خلص (بيتداخل مع الباقي)</td></tr>
-<tr><td class="n">مرتجعات</td><td>راجع للتاجر، أو بضاعة راجعة من الزبون. بعد ما يستلمه بكوده بيصير مكتمل</td></tr>
-</tbody></table></div>
-</div></section>
-
-
-
-<section class="band" id="demo"><div class="in">
-<h2>جدول العرض الحي: 40 دقيقة</h2>
-<p class="lead">قبل ما يوصلوا: تاجر تجريبي مفعّل، سائقين، موزّع، ومحاسب، ومدينة مفعّلة إلها سعر، وآخر نسخة من التطبيق على التلفونات. سمّوا كل شي TEST عشان ما يختلط بالحقيقي.</p>
-<div class="agenda">
-<div class="ag"><div class="t">0–5</div><p>الفكرة والأدوار. افرجيهم طريق الطرد وطريق الفلوس فوق.</p></div>
-<div class="ag"><div class="t">5–12</div><p>التاجر: طلب تسليم من التلفون، اقتراح المستلم، المبلغ الكامل، ستيكر.</p></div>
-<div class="ag"><div class="t">12–18</div><p>السائق: طرود للاستلام، مسح القطع، "معي للمستودع".</p></div>
-<div class="ag"><div class="t">18–24</div><p>الموزّع على الويب: الوارد بالمسح، تعيين التوصيل، الخريطة.</p></div>
-<div class="ag"><div class="t">24–30</div><p>طلب بيوصل، وطلب ثاني بيفشل، التاجر بيكتب حل، والسائق بيحاول ثاني.</p></div>
-<div class="ag"><div class="t">30–36</div><p>الفلوس: محفظة السائق، تسوية مع المحاسب بكود، التاجر بيطلب دفعة وبيستلمها بكوده، كشف الحساب.</p></div>
-<div class="ag"><div class="t">36–40</div><p>أسئلة، وكل واحد بياخذ دور وبيمشي على <a href="https://claude.ai/artifact/2FuhiT8r8ufJXmuaDv2aKP">متتبّع التجربة</a>.</p></div>
-</div>
-</div></section>
-
-
-
-<footer class="band"><div class="in">محدّثة لحد 1 كانون الأول 2026.</div></footer>
-
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
