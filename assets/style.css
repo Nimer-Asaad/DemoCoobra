@@ -112,7 +112,7 @@ h3{font-size:23px;margin:0 0 14px;font-weight:600}
 
 /* device frames */
 .phone{position:relative;width:220px;border-radius:30px;padding:9px;background:linear-gradient(145deg,#1d2a48,#0a1222);box-shadow:var(--shadow-lg);cursor:zoom-in;transition:transform .25s ease}
-.phone::before{content:"";position:absolute;top:13px;left:50%;width:58px;height:6px;margin-left:-29px;border-radius:4px;background:#0a1222;z-index:1;opacity:.7}
+.phone::before{content:none}
 .phone img{border-radius:22px;width:100%;height:auto;background:#fff}
 .phone:hover{transform:translateY(-4px)}
 .browser{border-radius:14px;overflow:hidden;background:#0a1222;box-shadow:var(--shadow-lg);cursor:zoom-in;transition:transform .35s}
@@ -128,9 +128,12 @@ h3{font-size:23px;margin:0 0 14px;font-weight:600}
 .tour-ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:var(--shadow);transition:background .2s,transform .2s}
 .tour-ctrl button:hover{background:var(--navy-2);color:#fff;transform:scale(1.06)}
 .tour-count{color:var(--mute);font-size:14px;align-self:center;margin-inline-end:6px;font-variant-numeric:tabular-nums}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,84vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 26px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.track.wide{grid-auto-columns:min(760px,88vw)}
+.track.wide{grid-auto-columns:calc((100% - 20px)/2)}
+@media (max-width:1000px){.track{grid-auto-columns:calc((100% - 20px)/2)}.track.wide{grid-auto-columns:100%}}
+@media (max-width:640px){.track{grid-auto-columns:100%}}
+@media (min-width:861px){.nav-links{flex-wrap:wrap;row-gap:4px}.nav-links a{padding:7px 12px;font-size:15px}}
 .slide{scroll-snap-align:start;contain:layout paint;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
 .alt .slide{background:var(--bg)}
 
