@@ -24,12 +24,12 @@
   const zoom = (key, cap) => { gallery.push({ src: G.img[key].src, cap }); return gallery.length - 1; };
   const phone = (key, cap) => {
     const im = G.img[key];
-    if (key === 'b1_0') return `<div class="icon-frame"><img src="${im.src}" alt="${esc(cap)}" loading="lazy" width="${im.w}" height="${im.h}"></div>`;
-    return `<div class="phone" data-z="${zoom(key, cap)}"><img src="${im.src}" alt="${esc(cap)}" loading="lazy" width="${im.w}" height="${im.h}"></div>`;
+    if (key === 'b1_0') return `<div class="icon-frame"><img src="${im.src}" alt="${esc(cap)}" decoding="async" width="${im.w}" height="${im.h}"></div>`;
+    return `<div class="phone" data-z="${zoom(key, cap)}"><img src="${im.src}" alt="${esc(cap)}" decoding="async" width="${im.w}" height="${im.h}"></div>`;
   };
   const browser = (key, cap) => {
     const im = G.img[key];
-    return `<div class="browser" data-z="${zoom(key, cap)}"><div class="bar"><i></i><i></i><i></i></div><img src="${im.src}" alt="${esc(cap)}" loading="lazy" width="${im.w}" height="${im.h}"></div>`;
+    return `<div class="browser" data-z="${zoom(key, cap)}"><div class="bar"><i></i><i></i><i></i></div><img src="${im.src}" alt="${esc(cap)}" decoding="async" width="${im.w}" height="${im.h}"></div>`;
   };
 
   // hero
@@ -141,13 +141,15 @@
     if (!e.isIntersecting) return;
     Object.values(links).forEach((l) => l.classList.remove('active'));
     const l = links[e.target.id];
-    if (l) { l.classList.add('active'); l.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+    if (l) { l.classList.add('active'); const nl = l.parentElement; const target = l.offsetLeft - (nl.clientWidth - l.offsetWidth) / 2; nl.scrollTo({ left: target }); }
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section').forEach((s) => spy.observe(s));
 
   // progress bar
   const bar = document.getElementById('progress');
-  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; };
+  let ticking = false;
+  const draw = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; ticking = false; };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // carousels
@@ -165,7 +167,7 @@
       dots.querySelectorAll('button').forEach((d, j) => d.classList.toggle('on', j === i));
       count.textContent = `${i + 1} من ${n}`;
     };
-    tr.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    let st = false; tr.addEventListener('scroll', () => { if (!st) { st = true; requestAnimationFrame(() => { sync(); st = false; }); } }, { passive: true });
     dots.querySelectorAll('button').forEach((d, j) => d.addEventListener('click', () => tr.children[j].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })));
     tr.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); tr.scrollBy({ left: (e.key === 'ArrowLeft' ? -1 : 1) * step(tr), behavior: 'smooth' }); } });
     tr.tabIndex = 0;
@@ -187,4 +189,10 @@
     if (e.key === 'ArrowLeft') show(cur + 1);
     if (e.key === 'ArrowRight') show(cur - 1);
   });
+  // pause hero animations when it is off screen
+  const hero = document.querySelector('.hero'), hsvg = document.querySelector('.journey-svg');
+  new IntersectionObserver(([e]) => {
+    hero.classList.toggle('paused', !e.isIntersecting);
+    if (hsvg && hsvg.pauseAnimations) e.isIntersecting ? hsvg.unpauseAnimations() : hsvg.pauseAnimations();
+  }).observe(hero);
 })();
